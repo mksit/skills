@@ -11,7 +11,7 @@ It runs between interviewing and the spec:
 interviewing → to-design → to-spec
 ```
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-mksit-skills`.
 
 Everything `to-design` keeps lives on the issue tracker or in the conversation. Subagents return their findings in their reports, so their briefs name no notes file.
 

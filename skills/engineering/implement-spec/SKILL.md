@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-mksit-skills`.
 
-The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. It names the model and effort for each subagent role, and the **tier** each implementer gets from its ticket. Pass the role's `model` and `effort` on every dispatch. If there is no model routing, run every subagent on your own model, and tell the user once that `/setup-matt-pocock-skills` can add one.
+The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. It names the model and effort for each subagent role, and the **tier** each implementer gets from its ticket. Pass the role's `model` and `effort` on every dispatch. If there is no model routing, run every subagent on your own model, and tell the user once that `/setup-mksit-skills` can add one.
 
 The goal is the entire spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
 

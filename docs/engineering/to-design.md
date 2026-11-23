@@ -16,7 +16,7 @@ The idea comes from Ousterhout's "design it twice": your first shape is unlikely
 
 ## Prerequisites
 
-`to-design` publishes the design record as an issue, so [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must first configure a tracker for this repo. It keeps nothing else: its subagents report back in the conversation, and leave no notes files.
+`to-design` publishes the design record as an issue, so [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must first configure a tracker for this repo. It keeps nothing else: its subagents report back in the conversation, and leave no notes files.
 
 ## When it runs
 

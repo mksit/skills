@@ -1,10 +1,10 @@
 ---
-name: setup-matt-pocock-skills
+name: setup-mksit-skills
 description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, domain doc layout, and subagent model routing. Run once before first use of the other engineering skills."
 disable-model-invocation: true
 ---
 
-# Setup Matt Pocock's Skills
+# Setup mksit Skills
 
 Scaffold the per-repo configuration that the engineering skills assume:
 
