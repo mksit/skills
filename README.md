@@ -32,7 +32,7 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin install mksit-skills@claude-plugins-official
 ```
 
 Updates itself by default.
@@ -44,7 +44,7 @@ Updates itself by default.
 
 ```bash
 codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin add mksit-skills@mattpocock
 ```
 
 Updates itself at startup.
@@ -56,7 +56,7 @@ Updates itself at startup.
 
 ```bash
 copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin install mksit-skills@mattpocock
 ```
 
 Then, once, add to `~/.copilot/settings.json`:

@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": major
+"mksit-skills": major
 ---
 
 `setup-mksit-skills` now writes `.agents/docs/models.md`, which routes each subagent role to a model and each implementer to a tier. `implement-spec` reads it, passes each role's model and effort on every dispatch, and re-dispatches an implementer that fails twice one tier higher.

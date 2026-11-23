@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": minor
+"mksit-skills": minor
 ---
 
 The plugin ships a third agent, `fable-advisor`, a read-only advisor that gives judgment on Fable. It's adapted from DannyMac180/fable-advisor (MIT). `to-spec`, `to-tickets`, `interviewing` (and so `interview-me`), `diagnosing-bugs` and `implement-spec` consult it at their commitment boundaries, and `implement-spec` ends on its final gate.

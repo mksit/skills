@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": minor
+"mksit-skills": minor
 ---
 
 New model-invoked skill, `to-design`: it settles the shape of a change before any code. It grounds the change in the code it touches, has the `to-design designers` panel sketch radically different shapes in parallel, screens them against design red flags, and has `fable-advisor` choose. It returns a design record and writes no implementation.
