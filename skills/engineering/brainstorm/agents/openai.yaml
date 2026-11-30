@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brainstorm"
+  short_description: "Interview to fix the scope, then design the change into one design plan"
+policy:
+  allow_implicit_invocation: false

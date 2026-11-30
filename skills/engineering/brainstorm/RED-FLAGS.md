@@ -2,7 +2,7 @@
 
 <!-- Adapted from skills/architect/references/design-red-flags.md in pstack (MIT); see THIRD_PARTY_NOTICES.md. -->
 
-Screen every shape against these flags before the advisor chooses. A flag is a reason to revise or drop the shape. A shape may keep a flag only when the design record names it as an accepted trade-off.
+Screen every solution against these flags before the advisor chooses. A flag is a reason to revise or drop the solution. A solution may keep a flag only when the design plan names it as an accepted trade-off.
 
 Assume the next contributor is an agent. It sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Prefer the shape in which a change that looks right from one file is right for the whole repo.
 

@@ -1,6 +1,6 @@
 # Hard limits on the total number of questions during an interview
 
-The `/interview-me` skill (and interviews inside other skills) caps a **round** at three questions, but does not enforce a maximum number of questions in total. Requests to add a configurable cap or hard ceiling on the whole interview are out of scope.
+The `/brainstorm` skill (and interviews inside other skills) caps a **round** at three questions, but does not enforce a maximum number of questions in total. Requests to add a configurable cap or hard ceiling on the whole interview are out of scope.
 
 ## Why this is out of scope
 
