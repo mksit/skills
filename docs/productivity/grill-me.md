@@ -1,4 +1,4 @@
-> **Archived.** This skill was removed from the plugin in v1.4.0 and is no longer maintained. `interview-me` replaces it ([page](https://aihero.dev/skills-interview-me)). The page stays up for reference.
+> **Archived.** This skill was removed from the plugin in v1.4.0 and is no longer maintained. `brainstorm` replaces it ([page](https://aihero.dev/skills-brainstorm)). The page stays up for reference.
 
 ## What it does
 

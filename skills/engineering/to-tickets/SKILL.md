@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
-When the work is a plan or a conversation, take its shape from the `to-design` design record on the issue tracker, and call the Skill tool with "to-design" before anything else when there is none. A spec carries its shape already.
+When the work is a plan or a conversation, take its shape from the design plan on the issue tracker. A spec carries its shape already.
 
 ### 2. Explore the codebase (optional)
 

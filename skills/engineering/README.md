@@ -7,7 +7,7 @@ Skills I use daily for code work.
 Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
 
 - **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[interview-me](./interview-me/SKILL.md)**: Interview you about a plan or design, grounded in the repo's docs, glossary and ADRs: it asks only what they cannot settle, builds your project's domain model, updates `GLOSSARY.md` and ADRs inline, and lists every default it set itself.
+- **[brainstorm](./brainstorm/SKILL.md)**: Interview you to fix the real user's need and the scope of a change, then design it: ground it in the code, have designers sketch whole solutions in one parallel arena, screen them against design red flags, and have `fable-advisor` choose. It asks only what the repo's docs, glossary and ADRs cannot settle, updates `GLOSSARY.md` and ADRs inline, and publishes one design plan for `to-spec`.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then interview you through whichever one you pick.
 - **[setup-mksit-skills](./setup-mksit-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo.

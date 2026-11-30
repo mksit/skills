@@ -1,6 +1,6 @@
 # Interviews through the harness's native question tool
 
-Interviews (`/interviewing`, `/interview-me`, and interviewing inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
+Interviews (`/brainstorm`, and interviewing inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
 
 ## Why this is out of scope
 

@@ -10,7 +10,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ## Process
 
-1. Take the shape and the seams from the `to-design` design record on the issue tracker, and link it from the spec. The user and the advisor already agreed them there, so don't redesign or ask again. If there is no design record, call the Skill tool with "to-design" before anything else.
+1. Take the shape and the seams from the design plan on the issue tracker, and link it from the spec. The user and the advisor already agreed them there, so don't redesign or ask again.
 
 2. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 

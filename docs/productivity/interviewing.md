@@ -6,14 +6,14 @@ The defining constraint is that it investigates before it asks. The [agent](http
 
 ## When to reach for it
 
-Type `/interviewing`, or the agent reaches for it on its own when a task fits. Usually a skill you typed runs it for you.
+You never type this one, and it has no slash command. A skill you typed runs it for you: most often [brainstorm](https://aihero.dev/skills-brainstorm).
 
 | What you have | Reach for |
 | --- | --- |
-| A plan or design, and a repo with docs to ground it | [interview-me](https://aihero.dev/skills-interview-me): the same interview, reading the docs first and recording terms and ADRs as it goes |
+| An idea, and the real user's need behind it | [brainstorm](https://aihero.dev/skills-brainstorm): the same interview aimed at the need and its scope, then a design phase that weighs whole solutions, reading the docs first and recording terms and ADRs as it goes |
 | An effort too big to hold in one session | [wayfinder](https://aihero.dev/skills-wayfinder): it charts a map and runs the interview inside the decision tickets |
 | A question that talking cannot settle: how something should look or feel | [prototype](https://aihero.dev/skills-prototype): build the throwaway version, then come back |
-| A skill of your own that needs an interview | Invoke `/interviewing` from it, rather than writing another one |
+| A skill of your own that needs an interview | Have it call the Skill tool with "interviewing", rather than writing another interview |
 
 ## The round, the frontier, and the defaults list
 
@@ -25,7 +25,7 @@ Facts are the agent's job and decisions are yours. When a frontier question need
 
 The interview ends as soon as implementation can proceed responsibly: every consequential or hard-to-reverse decision is your answer or a recorded default, and every remaining unknown stays reversible during implementation. It closes with one **defaults list**, each default with a one-line reason, so you can audit what the agent settled without answering anything.
 
-Shape questions (a module, an interface, a data shape, a seam) are never asked here. The interview writes each down and hands them, with the settled decisions and defaults, to [to-design](https://aihero.dev/skills-to-design).
+Shape questions (a module, an interface, a data shape, a seam) are never asked here. The interview writes each down and hands them, with the settled decisions and defaults, back to the skill that ran it. [brainstorm](https://aihero.dev/skills-brainstorm) settles them later, in its own design phase; other callers, such as [triage](https://aihero.dev/skills-triage), take their own next step.
 
 ## Common questions
 
@@ -41,8 +41,8 @@ Read the defaults list at the end and object to the line. A default is a recorde
 **It answered its own questions instead of asking me.**
 That is a bug in the run. Preferences only you hold, and consequential or hard-to-reverse decisions, are yours. It happens most when another skill runs `interviewing` to resolve a ticket and the agent takes that as permission to keep moving.
 
-**I installed `interview-me` and nothing happens.**
-`interview-me` is a short skill that calls this one, so install both. It also calls [domain-modeling](https://aihero.dev/skills-domain-modeling) when a repo is present.
+**I installed `brainstorm` and nothing happens.**
+`brainstorm` calls this one for its interview, so install both. It also calls [domain-modeling](https://aihero.dev/skills-domain-modeling) and [codebase-design](https://aihero.dev/skills-codebase-design) when a repo is present.
 
 ## It's working if
 
@@ -51,8 +51,8 @@ That is a bug in the run. Preferences only you hold, and consequential or hard-t
 - A round holds at most three questions, and the most consequential comes first.
 - It ends with a defaults list, and each default has a reason you can check.
 - It stops when the rest is reversible, instead of probing every branch.
-- It writes shape questions down and hands them to `to-design`, instead of answering them.
+- It writes shape questions down and hands them back to the skill that ran it, instead of answering them.
 
 ## Where it fits
 
-`interviewing` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, so every skill that needs one reaches for it instead of inventing one. [interview-me](https://aihero.dev/skills-interview-me) is its user-invoked front door and the head of the main build chain, ahead of [to-design](https://aihero.dev/skills-to-design). [wayfinder](https://aihero.dev/skills-wayfinder) runs it to resolve decision tickets, [triage](https://aihero.dev/skills-triage) to interview a vague report into a workable one, and [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) to walk the tree once you pick a candidate. When you are unsure which entry point fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`interviewing` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, so every skill that needs one reaches for it instead of inventing one. [brainstorm](https://aihero.dev/skills-brainstorm) is its user-invoked front door and the head of the main build chain, ahead of [to-spec](https://aihero.dev/skills-to-spec). [wayfinder](https://aihero.dev/skills-wayfinder) runs it to resolve decision tickets, [triage](https://aihero.dev/skills-triage) to interview a vague report into a workable one, and [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) to walk the tree once you pick a candidate. When you are unsure which entry point fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.

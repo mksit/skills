@@ -122,7 +122,7 @@ This is just the same in the AI age. There is a communication gap between you an
 
 **The Fix** is to use:
 
-- [`/interview-me`](./skills/engineering/interview-me/SKILL.md) - the interview, grounded in your repo's docs when there is one (see below)
+- [`/brainstorm`](./skills/engineering/brainstorm/SKILL.md) - the interview and the design: it fixes the real user's need and the scope, then designs the change into one design plan, grounded in your repo's docs when there is one (see below)
 
 These are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.
 
@@ -152,7 +152,7 @@ This concision pays off session after session.
 
 </details>
 
-This is built into [`/interview-me`](./skills/engineering/interview-me/SKILL.md). It's an interview that helps you build a shared language with the AI, and document hard-to-explain decisions in ADR's.
+This is built into [`/brainstorm`](./skills/engineering/brainstorm/SKILL.md). It's an interview that helps you build a shared language with the AI, and document hard-to-explain decisions in ADR's.
 
 It's hard to explain how powerful this is. It might be the single coolest technique in this repo. Try it, and see.
 
@@ -207,7 +207,7 @@ Software engineering fundamentals matter more than ever. These skills are my bes
 
 ## Reference
 
-These split on one axis: who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/interview-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+These split on one axis: who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/brainstorm`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
 
 ### Engineering
 
@@ -216,7 +216,7 @@ Skills I use daily for code work.
 **User-invoked**
 
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[interview-me](./skills/engineering/interview-me/SKILL.md)**: Interview you about a plan or design, grounded in the repo's docs, glossary and ADRs: it asks only what they cannot settle, builds your project's domain model, updates `GLOSSARY.md` and ADRs inline, and lists every default it set itself.
+- **[brainstorm](./skills/engineering/brainstorm/SKILL.md)**: Interview you to fix the real user's need and the scope of a change, then design it: ground it in the code, have designers sketch whole solutions in one parallel arena, screen them against design red flags, and have `fable-advisor` choose. It asks only what the repo's docs, glossary and ADRs cannot settle, updates `GLOSSARY.md` and ADRs inline, and publishes one design plan for `to-spec`.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then interview you through whichever one you pick.
 - **[setup-mksit-skills](./skills/engineering/setup-mksit-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
@@ -229,7 +229,6 @@ Skills I use daily for code work.
 
 **Model-invoked**
 
-- **[to-design](./skills/engineering/to-design/SKILL.md)**: Settle the shape of a change before any code: ground it in the code it touches, sketch radically different shapes in parallel, screen them against design red flags, and have `fable-advisor` choose. Every interview hands off to it, since interviewing designs nothing, and `to-spec` takes its shape and seams from the design record.
 - **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
@@ -279,5 +278,5 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
-- **[interviewing](./skills/productivity/interviewing/SKILL.md)**: Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle. The reusable interview primitive behind `interview-me`, `triage`, `wayfinder` and `improve-codebase-architecture`.
+- **[interviewing](./skills/productivity/interviewing/SKILL.md)**: Internal (no slash command). Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle. The reusable interview primitive behind `brainstorm`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

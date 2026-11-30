@@ -15,5 +15,5 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
-- **[interviewing](./interviewing/SKILL.md)**: Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle.
+- **[interviewing](./interviewing/SKILL.md)**: Internal (no slash command). Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

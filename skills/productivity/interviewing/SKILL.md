@@ -1,6 +1,7 @@
 ---
 name: interviewing
-description: Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle. Use when the user wants to stress-test their thinking, or a skill needs decisions settled with them.
+description: Interview the user about a plan, decision, or idea, asking only what the code and docs cannot settle. Use when a skill needs decisions settled with the user.
+user-invocable: false
 ---
 
 Reach shared understanding with the least user intervention. Map the subject as a **decision tree**: every decision branches into the decisions that hang off it. Settle each decision yourself where you responsibly can, and put only the **consequential** ones to the user.
@@ -15,7 +16,7 @@ Infer a reasonable **default** for every decision the context can settle: the co
 
 Ask the user only when the decision is architectural, critical, consequential, hard to reverse, a preference only the user holds, or unresolvable from available context. Everything else takes a default. A trivial implementation detail is never a question, and a decision outside the subject's scope is never introduced.
 
-Interviewing settles **what** and **why**, never **shape**. Never ask or answer a question about a module, an interface, a data shape or a seam: write it down as a **shape question** for `to-design`, and go on with the rest of the tree.
+Interviewing settles **what** and **why**, never **shape**. Never ask or answer a question about a module, an interface, a data shape or a seam: write it down as a **shape question**, and go on with the rest of the tree.
 
 ## Rounds
 
@@ -47,4 +48,4 @@ Before you call it done, dispatch the advisor with every settled decision, every
 
 Then close with one **defaults list**: every default you set yourself, once, each with a one-line reason, so the user can audit without answering. The user's silence on it accepts the defaults.
 
-Call the Skill tool with "to-design". Pass it the settled decisions, the defaults and every shape question. Interviewing always hands off to `to-design`; it never designs and never goes straight to a spec or to code.
+Hand the settled decisions, the defaults and every shape question back to the skill that ran the interview. That skill decides the next step; interviewing ends here, with nothing designed and nothing built.
