@@ -8,7 +8,7 @@ Reach shared understanding with the least user intervention. Map the subject as 
 
 ## Investigate first
 
-Finding _facts_ is your job, never the user's. Before any question, read what the repo holds on the subject: the code it touches, the docs, the glossary and the ADRs. When a fact needs a wider search, dispatch a sub-agent with a fresh context window. A running exploration is an unsettled prerequisite: only the questions downstream of it wait, so go on with the rest.
+Finding _facts_ is your job, never the user's. Before any question, read what the repo holds on the subject: the code it touches, the docs, the glossary and the ADRs. When a fact needs a wider search, dispatch the `explorer` agent (role `exploration`) with a fresh context window, never a general-purpose subagent. A running exploration is an unsettled prerequisite: only the questions downstream of it wait, so go on with the rest.
 
 Infer a reasonable **default** for every decision the context can settle: the codebase's own convention, an ADR, the glossary's term, the nearest precedent. Record each default as you set it.
 

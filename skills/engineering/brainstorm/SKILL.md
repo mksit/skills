@@ -53,7 +53,7 @@ Phase 2 settles every solution question and shape question in the scope statemen
 
 2. **Frame.** Write the problem space for the user: the need, the boundary, the constraints, the dependencies, and a rough sketch that makes the constraints concrete. The sketch is not a proposal. Post it, then go straight to step 3, so the user reads it while the arena works. **Done when:** the frame is posted.
 
-3. **Arena.** Dispatch the `brainstorm designers` panel in parallel. Each designer produces one whole solution under its own constraint:
+3. **Arena.** Dispatch the `brainstorm designers` panel in parallel: one `explorer` agent per model the role names. Each designer produces one whole solution under its own constraint:
    - "The smallest change that meets the need."
    - "Remove the cause of the need, so the user no longer has it."
    - "The idea the user brought, made as strong as it can be."

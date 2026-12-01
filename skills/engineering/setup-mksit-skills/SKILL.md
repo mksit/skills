@@ -108,6 +108,8 @@ The block:
 ### Model routing
 
 [one-line summary, e.g. "Seed routing: each role and ticket tier to a subagent and model"]. See `.agents/docs/models.md`.
+
+Dispatch every subagent as one of the plugin's agents (`explorer`, `implementer`, `fast-worker`, `advisor`), with the model and effort its role names. Never dispatch a general-purpose subagent.
 ```
 
 Include the `### Triage labels` sub-block, and write `.agents/docs/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.

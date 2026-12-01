@@ -24,7 +24,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 Read the project's domain glossary (`.agents/docs/GLOSSARY.md`) and any ADRs in the area you're touching first.
 
-Then spawn a sub-agent with a fresh context window to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then dispatch the `explorer` agent (role `architecture walker`) with a fresh context window to walk the codebase. Never dispatch a general-purpose subagent. If your harness doesn't have the plugin's agents, stop and tell the user to install the plugin. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**, with an interface nearly as complex as the implementation?
@@ -32,7 +32,7 @@ Then spawn a sub-agent with a fresh context window to walk the codebase. Don't f
 - Where do tightly-coupled modules leak across their seams?
 - Which parts of the codebase are untested, or hard to test through their current interface?
 
-Have the sub-agent call the Skill tool with "principle-model-the-domain", and note each sign of a skipped domain model it names as friction too.
+Point the explorer at the `principle-model-the-domain` skill's `SKILL.md` by its absolute path, and have it note each sign of a skipped domain model it names as friction too.
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 

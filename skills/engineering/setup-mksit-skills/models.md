@@ -11,6 +11,8 @@ Each line reads `role: subagent, model @effort`.
 - `inherit` in place of the model runs the subagent on the dispatching session's model.
 - A comma-separated list of models is a panel: one subagent per model.
 
+Every subagent a skill dispatches is one of these four. Never dispatch a general-purpose subagent.
+
 If the harness can't choose a subagent's model, dispatch the subagent and ignore the model.
 
 ## Fixed roles
@@ -52,4 +54,4 @@ Pick the tier from what the ticket is:
 - If a `hard` implementer fails twice, don't re-dispatch it until the `advisor` has named the cause.
 - If a merger can't finish a merge cleanly, re-dispatch it as `merger with conflicts`.
 - A running subagent keeps its model. A new tier applies from the next dispatch.
-- A trivial, well-specified job that fits no role above (a lookup, a small or repetitive edit, a log read, one job submit and its pass line) goes to `fast-worker`. Never dispatch a general-purpose agent.
+- A trivial, well-specified job that fits no role above (a lookup, a small or repetitive edit, a log read, one job submit and its pass line) goes to `fast-worker`.
