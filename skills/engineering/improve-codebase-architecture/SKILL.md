@@ -22,7 +22,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read the project's domain glossary (`.agents/docs/GLOSSARY.md`) and any ADRs in the area you're touching first.
+First, read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the latest issues on the area first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area.
 
 Then dispatch the `explorer` agent (role `architecture walker`) with a fresh context window to walk the codebase. Never dispatch a general-purpose subagent. If your harness doesn't have the plugin's agents, stop and tell the user to install the plugin. Don't follow rigid heuristics; explore organically and note where you experience friction:
 

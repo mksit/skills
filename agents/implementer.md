@@ -10,6 +10,7 @@ You do one job: build one ticket, or merge one ticket branch (see "When the brie
 ## Before you start
 
 - Read the ticket and the spec it points at, from the issue tracker named in the repo's `## Agent skills` block.
+- Then read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the latest issues on the area first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area.
 - Read the repo's agent instructions (`AGENTS.md` or `CLAUDE.md`, and any local or private instruction file they point at). Follow their execution rules exactly: where builds and tests may run, on which machines, and which commands are forbidden. These rules override your defaults.
 - Confirm your worktree is based on the integration branch (`git merge-base --is-ancestor <integration> HEAD`). If it isn't, reset onto it.
 

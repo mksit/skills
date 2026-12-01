@@ -7,7 +7,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-When exploring the codebase, read `.agents/docs/GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+When exploring the codebase, read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the latest issues on the area first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area. Match test names and interface vocabulary to the glossary, and respect the ADRs.
 
 ## What a good test is
 

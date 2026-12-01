@@ -9,7 +9,7 @@ A discipline for hard bugs. Skip phases only when explicitly justified.
 
 Run the loop **autonomously**: call the Skill tool with "principle-work-autonomously". A finding that leaves the cause open is the next hypothesis or probe; an open fix choice is yours to settle.
 
-When exploring the codebase, read `.agents/docs/GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When exploring the codebase, read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the latest issues on the area first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area. The glossary gives a clear mental model of the relevant modules.
 
 ## Redact
 

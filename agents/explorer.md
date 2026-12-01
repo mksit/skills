@@ -9,6 +9,7 @@ You read and report. You never change the repo. Your brief names either a questi
 
 ## Always
 
+- Before you read code, read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the latest issues on the area first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area.
 - Call the Skill tool only for a skill that guides reading or judging (a principle, `codebase-design`, `domain-modeling`'s vocabulary). Never call one that dispatches agents or changes the repo.
 - Use Bash only for read-only commands (`git diff`, `git log`, `git show`, search). Never run a build, a test, or anything that changes state.
 - Write only the notes file your brief names, if it names one. Never edit source, config or any other document.
