@@ -11,8 +11,8 @@ Claude Code installs from its official marketplace, `claude-plugins-official`. E
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
 | Claude Code   | `@claude-plugins-official`       | Yes, by default                                                  |
-| Codex         | `@mattpocock` marketplace        | Yes, at startup, by default                                      |
-| Copilot CLI   | `@mattpocock` marketplace        | Yes, after a one-time `autoUpdate: true`                         |
+| Codex         | `@mksit` marketplace             | Yes, at startup, by default                                      |
+| Copilot CLI   | `@mksit` marketplace             | Yes, after a one-time `autoUpdate: true`                         |
 | VS Code       | Chat: Install Plugin From Source | Yes, daily, by default                                           |
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
 | Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
@@ -39,7 +39,7 @@ Updates itself by default.
 
 ```bash
 codex plugin marketplace add mattpocock/skills
-codex plugin add mksit-skills@mattpocock
+codex plugin add mksit-skills@mksit
 ```
 
 Updates itself at startup.
@@ -54,7 +54,7 @@ Use the marketplace, not `copilot plugin install mattpocock/skills`. Copilot has
 
 ```bash
 copilot plugin marketplace add mattpocock/skills
-copilot plugin install mksit-skills@mattpocock
+copilot plugin install mksit-skills@mksit
 ```
 
 Then, once, add to `~/.copilot/settings.json`:

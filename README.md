@@ -44,7 +44,7 @@ Updates itself by default.
 
 ```bash
 codex plugin marketplace add mattpocock/skills
-codex plugin add mksit-skills@mattpocock
+codex plugin add mksit-skills@mksit
 ```
 
 Updates itself at startup.
@@ -56,7 +56,7 @@ Updates itself at startup.
 
 ```bash
 copilot plugin marketplace add mattpocock/skills
-copilot plugin install mksit-skills@mattpocock
+copilot plugin install mksit-skills@mksit
 ```
 
 Then, once, add to `~/.copilot/settings.json`:
