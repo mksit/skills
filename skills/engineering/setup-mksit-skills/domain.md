@@ -4,7 +4,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 ## Before exploring, read these, in this order
 
-1. **The latest issues on the area**: the most recently updated issues, open and closed, that touch the area you're about to work in. List them as the issue tracker's **List recent issues for an area** says, and read each relevant one with its latest comments. They hold the newest decisions and measured results.
+1. **The area's issues, newest first**: open and closed, listed as the issue tracker's **List an area's issues, newest first** says. Read back from the newest to the issue that set how the area works now. A newer issue overrides an older one.
 2. **`.agents/docs/GLOSSARY.md`**, or **`.agents/docs/GLOSSARY-MAP.md`** if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
 3. **`.agents/docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/.agents/docs/adr/` for context-scoped decisions.
 

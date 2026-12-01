@@ -7,7 +7,7 @@ Issues and specs for this repo live as markdown files in `.agents/docs/scratch/`
 - One feature per directory: `.agents/docs/scratch/<feature-slug>/`
 - The spec is `.agents/docs/scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.agents/docs/scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- **List recent issues for an area**: `ls -t $(grep -rli '<area terms>' .agents/docs/scratch --include='*.md') | head -20` lists the matching specs and tickets, newest first. Read each relevant one.
+- **List an area's issues, newest first**: `ls -t $(grep -rli '<area terms>' .agents/docs/scratch --include='*.md')` lists the matching specs and tickets, newest first. Read each relevant one.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
