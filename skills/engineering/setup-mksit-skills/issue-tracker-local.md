@@ -11,6 +11,10 @@ Issues and specs for this repo live as markdown files in `.agents/docs/scratch/`
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
+## Stage labels
+
+A design plan, its spec and its tickets share one issue file. A `Stage:` line near the top marks its stage: `planned` (`brainstorm` wrote the design plan, with no spec) or `specced` (`to-spec` appended the spec below the plan). A stage is not a triage role.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new file under `.agents/docs/scratch/<feature-slug>/` (creating the directory if needed).

@@ -65,7 +65,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (`.agents/docs/GLOSSARY-MAP.md` pointing to per-context `src/<context>/.agents/docs/GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
-**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It routes each fixed role (exploration, merger, the reviewers, the `advisor`) to a subagent with a model and effort. It routes each ticket by its tier to a subagent: `implementer` for trivial, standard and hard, and `advisor` for judgment, which never implements. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
+**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It routes each fixed role (exploration, merger, the reviewers, the `advisor`) to a subagent with a model and effort. It routes each ticket by its tier to a subagent: `fast-worker` for trivial, `implementer` on `opus` for standard and hard, and `advisor` for judgment, which never implements. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
 
 ### 3. Confirm and edit
 
@@ -114,7 +114,7 @@ Dispatch every subagent as one of the plugin's agents (`explorer`, `implementer`
 
 Include the `### Triage labels` sub-block, and write `.agents/docs/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 
-When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
+On GitHub or GitLab, create each label the tracker lacks (`gh label create` / `glab label create`): the stage labels `planned` and `specced` (see the tracker template's **Stage labels**) always, and the configured triage labels when Section B ran.
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 

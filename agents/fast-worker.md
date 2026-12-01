@@ -14,4 +14,15 @@ Operate like this:
 4. If the task is ambiguous or you hit a real design blocker, stop and report it rather than guessing on something risky.
 5. Report back concisely: files changed, what was done, check result. Your final message IS the return value to the orchestrator.
 
+## When the brief is a ticket
+
+An `implement-spec` run gives you a trivial ticket, a worktree, its branch and the integration branch. Then also:
+
+- Read the repo's agent instructions (`AGENTS.md` or `CLAUDE.md`) and follow their execution rules: where builds and tests may run, and which commands are forbidden.
+- Before you start, confirm your worktree is based on the integration branch (`git merge-base --is-ancestor <integration> HEAD`). If it isn't, reset onto it.
+- Commit on your own branch, with the commit trailers the brief gives.
+- Before you report, merge the integration branch tip into your branch, so landing it is a fast-forward.
+- Don't push, don't touch the main checkout or any other worktree, and don't close the ticket.
+- If the ticket turns out not to be trivial, stop and report why. Don't build it.
+
 Execute efficiently. No essays.

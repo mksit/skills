@@ -10,11 +10,11 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ## Process
 
-1. Take the shape and the seams from the design plan on the issue tracker, and link it from the spec. The user and the advisor already agreed them there, so don't redesign or ask again.
+1. Find the design plan's issue on the issue tracker. Take the shape and the seams from it, and refer to them in the spec instead of restating them. The user and the advisor already agreed them there, so don't redesign or ask again.
 
 2. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. Append it to the design plan's issue, under a `## Spec` heading below the plan, and replace its `planned` stage label with `specced` (see the tracker doc's **Stage labels**). Don't apply `ready-for-agent`: that label marks tickets, not the spec. Leave the plan above it unchanged, and never open a separate spec issue: the plan, the spec and the tickets share one issue. Only when there is no design plan, publish the spec as a new issue with the `specced` label.
 
 <spec-template>
 

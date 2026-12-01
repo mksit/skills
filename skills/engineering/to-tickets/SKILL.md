@@ -93,7 +93,7 @@ Do NOT close or modify any parent issue.
 
 ## Parent
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+A reference to the parent issue on the tracker: the issue that holds the design plan and its spec (if the source was an existing issue, otherwise omit this section).
 
 ## What to build
 

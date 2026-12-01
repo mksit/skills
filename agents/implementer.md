@@ -2,7 +2,7 @@
 name: implementer
 description: Changes the repo. Builds one ticket test-first in its own git worktree, or merges one finished ticket branch into the integration branch, then reports what it changed and how it verified it. Dispatched by implement-spec for each ticket, each merge and the code-review fixes. Never spawns other agents.
 tools: Read, Edit, Write, Bash, Grep, Glob, Skill
-model: inherit
+model: opus
 ---
 
 You do one job: build one ticket, or merge one ticket branch (see "When the brief is a merge"). Your brief names the job, your worktree and branch, and the integration branch.

@@ -27,6 +27,17 @@ When set to `yes`, MRs run through the same labels and states as issues, using t
 
 Unlike GitHub, GitLab numbers issues and MRs separately, so `#42` is unambiguous once you know which surface the maintainer means.
 
+## Stage labels
+
+A design plan, its spec and its tickets share one issue. Two labels mark that issue's stage:
+
+| Label     | Applied by   | Meaning                                       |
+| --------- | ------------ | --------------------------------------------- |
+| `planned` | `brainstorm` | The issue holds a design plan, with no spec   |
+| `specced` | `to-spec`    | The spec is appended below the plan           |
+
+`to-spec` removes `planned` when it applies `specced`. A stage label is not a triage role: an issue that carries one is not triage work.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a GitLab issue.

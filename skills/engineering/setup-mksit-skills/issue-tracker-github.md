@@ -31,6 +31,17 @@ When set to `yes`, PRs run through the same labels and states as issues, using t
 
 GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
 
+## Stage labels
+
+A design plan, its spec and its tickets share one issue. Two labels mark that issue's stage:
+
+| Label     | Applied by   | Meaning                                       |
+| --------- | ------------ | --------------------------------------------- |
+| `planned` | `brainstorm` | The issue holds a design plan, with no spec   |
+| `specced` | `to-spec`    | The spec is appended below the plan           |
+
+`to-spec` removes `planned` when it applies `specced`. A stage label is not a triage role: an issue that carries one is not triage work.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a GitHub issue.
