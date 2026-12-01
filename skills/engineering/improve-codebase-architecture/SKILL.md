@@ -32,7 +32,7 @@ Then dispatch the `explorer` agent (role `architecture walker`) with a fresh con
 - Where do tightly-coupled modules leak across their seams?
 - Which parts of the codebase are untested, or hard to test through their current interface?
 
-Point the explorer at the `principle-model-the-domain` skill's `SKILL.md` by its absolute path, and have it note each sign of a skipped domain model it names as friction too.
+Have the explorer call the Skill tool with "principle-model-the-domain", and note each sign of a skipped domain model it names as friction too.
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 

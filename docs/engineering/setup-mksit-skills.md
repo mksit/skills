@@ -35,7 +35,7 @@ It starts each section with the recommended answer, and skips any question its e
 | **Issue tracker** | the one matching your `git remote` | always, because this is the one real choice |
 | **Triage labels** | keep the five canonical names (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) | only if the `triage` skill is installed |
 | **Domain docs** | single-context: one `.agents/docs/GLOSSARY.md` plus `.agents/docs/adr/` | only if it spots monorepo signals, and then it offers a multi-context `GLOSSARY-MAP.md` |
-| **Model routing** | the seed routing: each fixed role (exploration, merger, reviewers, `advisor`) to a subagent on a set model, and each ticket tier to a subagent: `fast-worker`, `implementer`, or `advisor` for judgment | never. It writes the seed, and leaves an existing `models.md` alone |
+| **Model routing** | the seed routing: each fixed role (exploration, merger, reviewers, `advisor`) to a subagent on a set model, and each ticket tier to a subagent: `implementer`, or `advisor` for judgment | never. It writes the seed, and leaves an existing `models.md` alone |
 
 The tracker options:
 

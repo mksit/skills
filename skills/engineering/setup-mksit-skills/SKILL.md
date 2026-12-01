@@ -65,7 +65,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (`.agents/docs/GLOSSARY-MAP.md` pointing to per-context `src/<context>/.agents/docs/GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
-**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It routes each fixed role (exploration, merger, the reviewers, the `advisor`) to a subagent with a model and effort. It routes each ticket by its tier to a subagent: `fast-worker` for trivial, `implementer` for standard and hard, and `advisor` for judgment, which never implements. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
+**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It routes each fixed role (exploration, merger, the reviewers, the `advisor`) to a subagent with a model and effort. It routes each ticket by its tier to a subagent: `implementer` for trivial, standard and hard, and `advisor` for judgment, which never implements. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
 
 ### 3. Confirm and edit
 

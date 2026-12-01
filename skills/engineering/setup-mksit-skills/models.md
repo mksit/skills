@@ -6,7 +6,7 @@ This file routes each subagent role in this repo to a subagent, and names the mo
 
 Each line reads `role: subagent, model @effort`.
 
-- The subagent is one of the plugin's agents: `explorer` reads, `implementer` changes the repo, `fast-worker` does trivial jobs, and `advisor` judges.
+- The subagent is one of the plugin's agents: `explorer` reads, `implementer` changes the repo, `fast-worker` does trivial jobs outside a ticket, and `advisor` judges.
 - The model is an alias (`haiku`, `sonnet`, `opus`, `fable`). The effort is optional; its levels are `low`, `medium`, `high`, `xhigh` and `max`.
 - `inherit` in place of the model runs the subagent on the dispatching session's model.
 - A comma-separated list of models is a panel: one subagent per model.
@@ -34,7 +34,7 @@ If the harness can't choose a subagent's model, dispatch the subagent and ignore
 
 A ticket goes to the subagent of its tier:
 
-- trivial: fast-worker, sonnet @high
+- trivial: implementer, sonnet @low
 - standard: implementer, sonnet @medium
 - hard: implementer, opus @high
 - judgment: advisor, fable @medium
