@@ -29,12 +29,12 @@ Unlike GitHub, GitLab numbers issues and MRs separately, so `#42` is unambiguous
 
 ## Stage labels
 
-A design plan, its spec and its tickets share one issue. Two labels mark that issue's stage:
+A design plan, its spec and its tickets share one issue: the plan is the body, and the spec is one comment that starts with `# Spec`. Two labels mark that issue's stage:
 
 | Label     | Applied by   | Meaning                                       |
 | --------- | ------------ | --------------------------------------------- |
 | `planned` | `brainstorm` | The issue holds a design plan, with no spec   |
-| `specced` | `to-spec`    | The spec is appended below the plan           |
+| `specced` | `to-spec`    | The spec is a `# Spec` comment on the issue   |
 
 `to-spec` removes `planned` when it applies `specced`. A stage label is not a triage role: an issue that carries one is not triage work.
 

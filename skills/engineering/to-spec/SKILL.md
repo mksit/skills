@@ -14,7 +14,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 2. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-3. Write the spec using the template below. Append it to the design plan's issue, under a `## Spec` heading below the plan, and replace its `planned` stage label with `specced` (see the tracker doc's **Stage labels**). Don't apply `ready-for-agent`: that label marks tickets, not the spec. Leave the plan above it unchanged, and never open a separate spec issue: the plan, the spec and the tickets share one issue. Only when there is no design plan, publish the spec as a new issue with the `specced` label.
+3. Write the spec using the template below. Post it as one comment on the design plan's issue, starting with the line `# Spec`, and replace the issue's `planned` stage label with `specced` (see the tracker doc's **Stage labels**). Don't apply `ready-for-agent`: that label marks tickets, not the spec. Never edit the plan in the issue body, and never open a separate spec issue: the plan, the spec and the tickets share one issue. To revise the spec later, edit that comment; don't post a second one. On a tracker without comments, append the spec to the plan's file under a `## Spec` heading instead. Only when there is no design plan, publish the spec as a new issue with the `specced` label.
 
 <spec-template>
 
