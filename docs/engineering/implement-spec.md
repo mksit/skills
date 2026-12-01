@@ -18,10 +18,10 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **Model routing, if you want it.** Once [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) has written `.agents/docs/models.md`, each subagent runs on its role's model, and each implementer runs on a tier picked by what its ticket touches. A docs ticket gets a cheap model, and a concurrency bug gets a strong one. Without it, every subagent runs on the orchestrator's model.
+- **Model routing, if you want it.** Once [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) has written `.agents/docs/models.md`, each role goes to a named subagent on a set model, and each ticket goes to the subagent of a tier picked by what it touches. A docs ticket goes to `fast-worker`, a concurrency bug to `implementer` on a strong model, and an open design choice to `advisor`, which settles it and never implements. Without it, every subagent runs on the orchestrator's model.
 - **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. Without edges the graph is flat and every ticket starts at once.
 - **A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that runs subagents in the background and gives each one a git worktree.** The skill exists to run tickets at the same time, so on a harness that runs subagents one at a time, it is only a slower `implement`.
-- **The plugin's role agents, if your harness supports plugin agents.** `analyst` only reads, and `implementer` builds and merges. They carry the standing rules (worktree, `tdd`, no push, the report format), so each brief only needs pointers. On a harness without plugin agents, the skill falls back to general-purpose subagents with the same briefs.
+- **The plugin's role agents, if your harness supports plugin agents.** `explorer` only reads, and `implementer` builds and merges. They carry the standing rules (worktree, `tdd`, no push, the report format), so each brief only needs pointers. On a harness without plugin agents, the skill falls back to general-purpose subagents with the same briefs.
 
 ## The integration branch
 
@@ -76,10 +76,10 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
-- With model routing set up, each dispatch names the model for its role or tier, and an implementer that failed twice comes back one tier higher. A `hard` one only comes back after `fable-advisor` has named the cause.
-- A ticket with an open design choice has `fable-advisor`'s verdict on it before any implementer touches it. No implementer ever runs on Fable.
-- After `/code-review` and its fixes, the run ends with `fable-advisor`'s final gate saying **Ship**.
-- It doesn't ask you anything between the start and the final gate, unless your repo reserves an action to you. The closing report lists every `fable-advisor` verdict and every ticket it opened.
+- With model routing set up, each dispatch names the subagent and model for its role or tier, and an implementer that failed twice comes back one tier higher. A `hard` one only comes back after `advisor` has named the cause.
+- A ticket with an open design choice has `advisor`'s verdict on it before any implementer touches it. No implementer ever runs on Fable.
+- After `/code-review` and its fixes, the run ends with `advisor`'s final gate saying **Ship**.
+- It doesn't ask you anything between the start and the final gate, unless your repo reserves an action to you. The closing report lists every `advisor` verdict and every ticket it opened.
 
 ## Where it fits
 

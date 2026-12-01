@@ -11,7 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
-- **Model routing**: which model and effort each subagent role runs on, and which tier each implementer gets from its ticket
+- **Model routing**: which subagent, model and effort each role runs on, and which subagent each ticket's tier goes to
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -65,7 +65,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (`.agents/docs/GLOSSARY-MAP.md` pointing to per-context `src/<context>/.agents/docs/GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
-**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It sends each fixed role to a set model (exploration, merger, the reviewers, and the **advisor subagent**, which is the `fable-advisor` agent). It sends each implementer to a tier, based on what its ticket touches. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
+**Section D: Model routing.** Write the seed [models.md](./models.md) without asking. It routes each fixed role (exploration, merger, the reviewers, the `advisor`) to a subagent with a model and effort. It routes each ticket by its tier to a subagent: `fast-worker` for trivial, `implementer` for standard and hard, and `advisor` for judgment, which never implements. If `.agents/docs/models.md` already exists, leave it as it is. Never overwrite a user's routing with the seed.
 
 ### 3. Confirm and edit
 
@@ -107,7 +107,7 @@ The block:
 
 ### Model routing
 
-[one-line summary, e.g. "Seed routing: fixed roles by model, implementers by ticket tier"]. See `.agents/docs/models.md`.
+[one-line summary, e.g. "Seed routing: each role and ticket tier to a subagent and model"]. See `.agents/docs/models.md`.
 ```
 
 Include the `### Triage labels` sub-block, and write `.agents/docs/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.

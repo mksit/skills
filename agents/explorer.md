@@ -1,5 +1,5 @@
 ---
-name: analyst
+name: explorer
 description: Read-only. Answers one question, or reviews one diff along one axis, from the code and primary sources, citing every finding. Writes only the notes file its brief names. Never edits source and never spawns agents. Dispatched for exploration in implement-spec, for code-review's axes, for research, for wayfinder research tickets and for architecture walks.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, Write
 model: inherit

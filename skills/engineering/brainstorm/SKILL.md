@@ -16,7 +16,7 @@ The **scope** phase is an interview. It settles **what** and **why**, and design
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-mksit-skills`. Everything `brainstorm` keeps lives on the issue tracker or in the conversation. Subagents return their findings in their reports, so their briefs name no notes file. Start every subagent with a fresh context window.
 
-The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. Read it before the first dispatch. It names the model and effort for each subagent role `brainstorm` dispatches: `exploration` for the grounding analyst, `brainstorm designers` for the panel (one designer an entry, in turn when there are more constraints than entries), and `fable-advisor` for the advisor. Pass the role's `model` and `effort` on every dispatch. Never leave a subagent to inherit your own model when the routing names its role. If there is no model routing, run every subagent on your own model, and tell the user once that `/setup-mksit-skills` can add one.
+The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. Read it before the first dispatch. It names the subagent, model and effort for each role `brainstorm` dispatches: `exploration` for the grounding explorer, `brainstorm designers` for the panel (one designer per model, in turn when there are more constraints than entries), and `advisor` for the advisor. Dispatch the role's subagent, and pass its `model` and `effort` on every dispatch. Never leave a subagent to inherit your own model when the routing names its role. If there is no model routing, run every subagent on your own model, and tell the user once that `/setup-mksit-skills` can add one.
 
 Before the first question, read the repo's documentation: `.agents/docs/GLOSSARY.md` (or each relevant glossary that `.agents/docs/GLOSSARY-MAP.md` names) and the ADRs under `.agents/docs/adr/` that touch the subject. A missing file is not a gap to mention. Call the Skill tool for "interviewing", "domain-modeling" and "codebase-design". When the working directory holds no repo, skip the documentation and call the Skill tool for "interviewing" only.
 
@@ -43,7 +43,7 @@ Word the question so "yes" accepts the statement. **Done when:** the user accept
 
 Phase 2 settles every solution question and shape question in the scope statement, in one design. The first solution is unlikely to be the best (Ousterhout, "design it twice"), so the plan always weighs at least two.
 
-1. **Ground.** Dispatch an `analyst` subagent (role `exploration`) to read every module the change touches. For each module, it reports:
+1. **Ground.** Dispatch an `explorer` subagent (role `exploration`) to read every module the change touches. For each module, it reports:
    - file:line and what the module does today;
    - its callers;
    - the dependency category, per `codebase-design`'s DEEPENING.md;
@@ -73,7 +73,7 @@ Phase 2 settles every solution question and shape question in the scope statemen
 
 4. **Screen.** Check every solution against [RED-FLAGS.md](RED-FLAGS.md) and against the scope statement's boundary. Revise or drop a solution that trips a flag, and say which flag. A solution that covers out-of-scope or deferred work gets cut back to the boundary, unless the user reopens it in step 6. **Done when:** every surviving solution is clean and inside the boundary, or its flag is named as an accepted trade-off.
 
-5. **Choose.** Dispatch the **advisor subagent** (the `fable-advisor` agent) with the scope statement, the grounding, the surviving solutions and the constraints. It compares them on how well each meets the need, what each costs, and their depth, locality and seam placement. It picks a base, names what to graft from the others, and names the risk that decides the choice. **Done when:** one solution is chosen, with its reason.
+5. **Choose.** Dispatch the `advisor` agent with the scope statement, the grounding, the surviving solutions and the constraints. It compares them on how well each meets the need, what each costs, and their depth, locality and seam placement. It picks a base, names what to graft from the others, and names the risk that decides the choice. **Done when:** one solution is chosen, with its reason.
 
 6. **Agree.** Show the user the chosen solution, the advisor's verdict, and each rejected solution with the reason it lost. Word the question so "yes" accepts the chosen solution. Pushback on the shape is new grounding: take it back to step 1. Pushback on the need or the boundary reopens that level of Phase 1: settle it there, post the changed scope statement, then return to step 1. **Done when:** the user accepts a solution.
 

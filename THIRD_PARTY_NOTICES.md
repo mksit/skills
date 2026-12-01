@@ -1,8 +1,8 @@
 # Third-party notices
 
-## fable-advisor
+## advisor
 
-`agents/fable-advisor.md` is adapted from `agents/fable-advisor.md` in https://github.com/DannyMac180/fable-advisor, used under the MIT License:
+`agents/advisor.md` is adapted from `agents/fable-advisor.md` in https://github.com/DannyMac180/fable-advisor, used under the MIT License:
 
 ```
 MIT License
@@ -35,7 +35,7 @@ SOFTWARE.
 - Each drops `user-invocable: false` from its frontmatter, so it is model-invoked like the repo's other skills.
 - `principle-explain-the-number` drops its pointer to pstack's `benchmark-checklist` skill, `principle-prove-it-works` its mention of `show-me-your-work` and its section on how often a check runs (the repo's own `principle-check-the-blast-radius` replaces it), and `principle-type-system-discipline` its mention of `typescript-best-practices`: the repo has none of them.
 
-`agents/analyst.md` quotes the state-to-hold axis of pstack's `principle-minimize-reader-load`, and `skills/engineering/implement-spec/SKILL.md` quotes the **Why** of its `principle-never-block-on-the-human`.
+`agents/explorer.md` quotes the state-to-hold axis of pstack's `principle-minimize-reader-load`, and `skills/engineering/implement-spec/SKILL.md` quotes the **Why** of its `principle-never-block-on-the-human`.
 
 
 ```

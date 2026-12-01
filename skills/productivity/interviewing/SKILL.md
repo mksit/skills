@@ -36,7 +36,7 @@ Each question offers 2-3 concrete options, a one-line trade-off for each, and on
 ➡️ Reply "yes" to accept A. A applies unless you object.
 ```
 
-When a wrong answer would be costly to undo (a migration, a data or history change), get the recommended answer from the **advisor subagent** (the `fable-advisor` agent) before you ask.
+When a wrong answer would be costly to undo (a migration, a data or history change), get the recommended answer from the `advisor` agent before you ask.
 
 Each round the user answers reshapes the tree: settled decisions unblock the decisions that hung off them. Recompute the frontier and ask the next round.
 

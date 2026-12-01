@@ -109,7 +109,7 @@ Tool preference:
 2. **Targeted logs** at the boundaries that distinguish hypotheses.
 3. Never "log everything and grep".
 
-**If every hypothesis is falsified**, dispatch the **advisor subagent** (the `fable-advisor` agent) with the loop command, the ranked list, and what each probe showed. It will name the next hypothesis or the missing fact. Take that back to Phase 3.
+**If every hypothesis is falsified**, dispatch the `advisor` agent with the loop command, the ranked list, and what each probe showed. It will name the next hypothesis or the missing fact. Take that back to Phase 3.
 
 **Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
 

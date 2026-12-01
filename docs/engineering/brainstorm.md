@@ -45,11 +45,11 @@ The design phase starts only from an accepted scope statement. If you push back 
 
 The design phase follows Ousterhout's "design it twice": the first solution is unlikely to be the best, so every plan weighs at least two. It runs in this order:
 
-1. **Ground.** An analyst subagent reads every module the change touches, with its callers and the constraints a new shape must honour.
+1. **Ground.** An explorer subagent reads every module the change touches, with its callers and the constraints a new shape must honour.
 2. **Frame.** You get the problem space: the need, the boundary, the constraints and a rough sketch. The sketch is not a proposal.
 3. **Arena.** The `brainstorm designers` panel sketches whole solutions in parallel, each under a different constraint: the smallest change, removing the cause of the need, your own idea made as strong as it can be, the smallest interface, the trivial default case, and ports and adapters when a dependency crosses a seam. Each designer writes the caller's usage before the interface.
 4. **Screen.** Each solution is checked against a list of design red flags and against the boundary. Work outside the boundary gets cut back.
-5. **Choose.** `fable-advisor` picks a base solution, names what to graft from the others, and names the risk that decides the choice.
+5. **Choose.** `advisor` picks a base solution, names what to graft from the others, and names the risk that decides the choice.
 6. **Agree.** You see the chosen solution, the verdict, and why each rejected solution lost.
 7. **Plan.** The design plan goes to the issue tracker.
 

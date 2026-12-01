@@ -47,7 +47,7 @@ When a new API replaces an old one, call the Skill tool with "principle-migrate-
 
 ### 4. Quiz the user
 
-First, dispatch the **advisor subagent** (the `fable-advisor` agent) on the draft breakdown: its slices, sizes, blocking edges and each ticket's deciding check. The advisor cuts every check that changes no decision, and moves every expensive run to the ticket that needs its result. Fold its verdict in, and tell the user what it changed.
+First, dispatch the `advisor` agent on the draft breakdown: its slices, sizes, blocking edges and each ticket's deciding check. The advisor cuts every check that changes no decision, and moves every expensive run to the ticket that needs its result. Fold its verdict in, and tell the user what it changed.
 
 Present the proposed breakdown as a numbered list. For each ticket, show:
 
