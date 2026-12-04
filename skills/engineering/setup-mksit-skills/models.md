@@ -25,6 +25,8 @@ If the harness can't choose a subagent's model, dispatch the subagent and ignore
 - code-review standards reviewer: explorer, sonnet @medium
 - code-review spec reviewer: explorer, opus @high
 - brainstorm designers: explorer, opus, fable, sonnet
+- brainstorm critics: explorer, opus @medium
+- cold reader: explorer, sonnet @medium
 - merger: implementer, opus @low
 - merger with conflicts: implementer, opus @medium
 - review fix implementer: implementer, opus @high

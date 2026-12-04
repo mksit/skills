@@ -12,7 +12,7 @@ It is **[stateful](https://www.aihero.dev/ai-coding-dictionary/stateful)**. When
 
 You invoke this by typing `/brainstorm`, and the agent won't reach for it on its own. No other skill calls it either, so typing it is the only way in.
 
-Reach for it at the start of a change when you have an idea but have not yet checked it against what the user really needs, or when you want the shape of a change designed twice before anyone builds it. It is the single-session tool.
+Reach for it at the start of a change when you have an idea but have not yet checked it against what the user really needs, or when you want the shape of a change designed twice before anyone builds it. It is the single-session tool. Skip it when the shape is already clear, such as a bug with a known cause or a rename.
 
 | What you have | Reach for |
 | --- | --- |
@@ -48,10 +48,13 @@ The design phase follows Ousterhout's "design it twice": the first solution is u
 1. **Ground.** An explorer subagent reads every module the change touches, with its callers and the constraints a new shape must honour.
 2. **Frame.** You get the problem space: the need, the boundary, the constraints and a rough sketch. The sketch is not a proposal.
 3. **Arena.** The `brainstorm designers` panel sketches whole solutions in parallel, each under a different constraint: the smallest change, removing the cause of the need, your own idea made as strong as it can be, the smallest interface, the trivial default case, and ports and adapters when a dependency crosses a seam. Each designer writes the caller's usage before the interface.
-4. **Screen.** Each solution is checked against a list of design red flags and against the boundary. Work outside the boundary gets cut back.
-5. **Choose.** `advisor` picks a base solution, names what to graft from the others, and names the risk that decides the choice.
-6. **Agree.** You see the chosen solution, the verdict, and why each rejected solution lost.
-7. **Plan.** The design plan goes to the issue tracker.
+4. **Screen.** Each solution is checked against a list of design red flags and against the boundary. At the same time, two to four **lens critics** attack every solution, one lens each: reuse, cost, compatibility, upkeep, contradiction, operability or usability, whichever can change the choice. A blocker drops or revises a solution. Work outside the boundary gets cut back.
+5. **Choose.** `advisor` picks a base solution, names what to graft from the others, names the risk that decides the choice, and states the strongest argument against its pick.
+6. **Agree.** You see the chosen solution with its weaknesses first, the verdict, the strongest argument against it, and why each rejected solution lost.
+7. **Cold read.** A **cold reader**, a subagent that never saw the conversation, reads the written plan and restates the need and the shape in its own words. Every mismatch and every guess it had to make is fixed in the plan.
+8. **Plan.** The design plan goes to the issue tracker.
+
+The critics and the cold reader follow the Goldfish reviews of the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model): a reviewer with no conversation history sees only what is written, which is exactly what `to-spec` and every implementer will see. A critic that has none of the session's context cannot be talked into the session's assumptions.
 
 This is the only arena in the session. The scope phase sketches no alternatives; it collects the questions the arena answers. When the constraints leave one viable solution, the arena still runs, and the plan says "the only viable solution, because …" and names the constraint.
 
@@ -86,6 +89,12 @@ Either nothing qualified, because a change with no new vocabulary has nothing to
 **It asked everything at once, with no recommendations.**
 The agent did not load [interviewing](https://aihero.dev/skills-interviewing) and is improvising an interview. Ask which skills it loaded.
 
+**Why does it run more subagents than the designers?**
+The designers propose, so they argue for their own solution. The lens critics only attack, one question each, and the cold reader only checks that the plan stands on its own. Picking two to four lenses, not all seven, keeps the cost to the lenses that can change the choice. The `brainstorm critics` and `cold reader` roles in `.agents/docs/models.md` set their models.
+
+**The cold reader asked questions the conversation already answered.**
+That is the finding. `to-spec` and the implementers read the plan the same way, without the conversation, so each of those answers belongs in the plan.
+
 **Does the arena work outside Claude Code?**
 Only partly. The arena depends on dispatching parallel subagents, and some [harnesses](https://www.aihero.dev/ai-coding-dictionary/harness) can't do that. On such a harness the designers run one after another, which is slower. [Issue #564](https://github.com/mattpocock/skills/issues/564) tracks the portability of parallel subagents.
 
@@ -101,7 +110,9 @@ Follow the link to the design plan. When the build spans several sessions, run [
 - The interview asks you nothing about modules or interfaces. Those questions appear in the scope statement instead.
 - The design phase reads the code before it draws anything, and every constraint it lists comes with a file:line.
 - The solutions are whole alternatives, not variants of your idea, with your own idea among them.
-- You see why each rejected solution lost.
+- You see why each rejected solution lost, and the strongest argument against the one that won.
+- Lens critics report findings with `file:line` or numbers behind them, and "no finding" when a lens finds nothing.
+- The published plan reads correctly to someone who never saw the session.
 - `GLOSSARY.md` changes *during* the session, term by term, and reads as pure vocabulary.
 - Questions the codebase can answer get answered by reading the codebase, not asked of you.
 - You see at most three questions a round, each with a recommended option.

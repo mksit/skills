@@ -28,6 +28,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Elephant-Goldfish Model
+
+The lens critique and the cold reader in `skills/engineering/brainstorm/` (`SKILL.md` and `LENSES.md`) follow the Goldfish reviews of the Elephant-Goldfish Model, https://github.com/google/elephant-goldfish-model, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). The idea is taken from its `egm-brainstorm` skill, its brainstorm design (`docs/designs/brainstorm.md`) and its `zoom_out` and `inventive_catalyst` personas. No text is copied: the lenses, briefs and output format are written for this repo, and the lens set is cut to fit it.
+
 ## pstack
 
 `skills/engineering/brainstorm/RED-FLAGS.md` and `skills/engineering/brainstorm/DESIGN-PLAN.md` are adapted from `skills/architect/references/design-red-flags.md` and `skills/architect/references/rationale-template.md` in pstack, used under the MIT License. So are the skills in `skills/principles/`, adapted from the `principle-*` skills of the same name in pstack, with these changes:

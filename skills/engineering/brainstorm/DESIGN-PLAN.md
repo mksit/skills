@@ -2,7 +2,7 @@
 
 <!-- Adapted from skills/architect/references/rationale-template.md in pstack (MIT); see THIRD_PARTY_NOTICES.md. -->
 
-The plan that `brainstorm` publishes. One page. Use the project's `GLOSSARY.md` terms and the `codebase-design` vocabulary. Replace each italic note with content.
+The plan that `brainstorm` publishes. One page. Write it for a reader who never saw the conversation: every term, reference and decision it needs is on the page or one link away. Use the project's `GLOSSARY.md` terms and the `codebase-design` vocabulary. Replace each italic note with content.
 
 ## Need
 
@@ -30,7 +30,7 @@ The plan that `brainstorm` publishes. One page. Use the project's `GLOSSARY.md` 
 
 ## Choice
 
-*The advisor's verdict. Name the base solution, what was grafted from the others, and the risk that decided the choice.*
+*The advisor's verdict. Name the base solution, what was grafted from the others, and the risk that decided the choice. Then give the strongest argument against the chosen solution, and why it still wins.*
 
 ## Trade-offs accepted
 

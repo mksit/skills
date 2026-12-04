@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Interview the user to fix the need and scope of a change, then design it: ground it in the code, sketch radically different solutions in one parallel arena, screen them, and have the advisor choose. Returns a design plan.
+description: Interview the user to fix the need and scope of a change, then design it: ground it in the code, sketch radically different solutions in one parallel arena, screen them with red flags and lens critics, have the advisor choose, and check the plan with a cold reader. Returns a design plan.
 disable-model-invocation: true
 ---
 
@@ -12,11 +12,15 @@ disable-model-invocation: true
 brainstorm (scope → design) → to-spec
 ```
 
-The **scope** phase is an interview. It settles **what** and **why**, and designs nothing. The **design** phase settles **how**: the modules, interfaces, data shapes and seams. It holds the session's one **arena**: a panel of designers that sketch whole alternatives in parallel, and an advisor that chooses. The output is one **design plan**, the input `to-spec` takes. `brainstorm` writes no implementation and changes no code.
+The **scope** phase is an interview. It settles **what** and **why**, and designs nothing. The **design** phase settles **how**: the modules, interfaces, data shapes and seams. It holds the session's one **arena**: a panel of designers that sketch whole alternatives in parallel, critics that attack them, and an advisor that chooses. The output is one **design plan**, the input `to-spec` takes. `brainstorm` writes no implementation and changes no code.
+
+Use it when the shape of a change is open. A fix whose shape is already clear (a bug with a known cause, a rename) skips `brainstorm`.
+
+Two kinds of reader take part. The session itself holds the whole conversation. Every subagent starts with none of it, and sees only its brief and the repo. That is the reader the plan is for: `to-spec` and every implementer read the plan the same way. So `brainstorm` uses fresh readers twice: critics attack the solutions from one lens each, and a cold reader checks that the plan stands without the conversation.
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-mksit-skills`. Everything `brainstorm` keeps lives on the issue tracker or in the conversation. Subagents return their findings in their reports, so their briefs name no notes file. Start every subagent with a fresh context window.
 
-The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. Read it before the first dispatch. It names the subagent, model and effort for each role `brainstorm` dispatches: `exploration` for the grounding explorer, `brainstorm designers` for the panel (one designer per model, in turn when there are more constraints than entries), and `advisor` for the advisor. Dispatch the role's subagent, and pass its `model` and `effort` on every dispatch. If there is no model routing, dispatch each agent on the default model its definition sets, and tell the user once that `/setup-mksit-skills` can add one.
+The **model routing** (`.agents/docs/models.md`, named in the `## Agent skills` block) should also have been provided. Read it before the first dispatch. It names the subagent, model and effort for each role `brainstorm` dispatches: `exploration` for the grounding explorer, `brainstorm designers` for the panel (one designer per model, in turn when there are more constraints than entries), `brainstorm critics` for the lens critics, `cold reader` for the plan check, and `advisor` for the advisor. Dispatch the role's subagent, and pass its `model` and `effort` on every dispatch. If there is no model routing, dispatch each agent on the default model its definition sets, and tell the user once that `/setup-mksit-skills` can add one.
 
 Before the first question, read what `.agents/docs/domain.md` lists under **Before exploring**, in its order: the issues on the area, newest first, then the glossary and the ADRs. If that file doesn't exist, read `.agents/docs/GLOSSARY.md` and the ADRs that touch the area. A missing file is not a gap to mention. Call the Skill tool for "interviewing", "domain-modeling" and "codebase-design". When the working directory holds no repo, skip the documentation and call the Skill tool for "interviewing" only.
 
@@ -71,13 +75,24 @@ Phase 2 settles every solution question and shape question in the scope statemen
 
    The solutions must be whole alternatives, not variants of one solution. **Done when:** at least two structurally distinct solutions are in hand. If two converge, dispatch one again with a sharper constraint.
 
-4. **Screen.** Check every solution against [RED-FLAGS.md](RED-FLAGS.md) and against the scope statement's boundary. Revise or drop a solution that trips a flag, and say which flag. A solution that covers out-of-scope or deferred work gets cut back to the boundary, unless the user reopens it in step 6. **Done when:** every surviving solution is clean and inside the boundary, or its flag is named as an accepted trade-off.
+4. **Screen.** Two checks run at the same time.
+   - **Red flags.** Check every solution against [RED-FLAGS.md](RED-FLAGS.md) and against the scope statement's boundary yourself.
+   - **Lenses.** Pick the lenses in [LENSES.md](LENSES.md) whose answer can change the choice, two to four of them, and dispatch one `explorer` critic per lens (role `brainstorm critics`) in parallel. Each brief carries the scope statement, the grounding, every solution, that one lens and the critic's brief from LENSES.md, and nothing from the conversation.
 
-5. **Choose.** Dispatch the `advisor` agent with the scope statement, the grounding, the surviving solutions and the constraints. It compares them on how well each meets the need, what each costs, and their depth, locality and seam placement. It picks a base, names what to graft from the others, and names the risk that decides the choice. **Done when:** one solution is chosen, with its reason.
+   Revise or drop a solution that trips a red flag or takes a lens blocker, and say which. A major finding goes to the advisor with the solution it hits. A solution that covers out-of-scope or deferred work gets cut back to the boundary, unless the user reopens it in step 6. **Done when:** every surviving solution is clean and inside the boundary, or its flag or blocker is named as an accepted trade-off.
 
-6. **Agree.** Show the user the chosen solution, the advisor's verdict, and each rejected solution with the reason it lost. Word the question so "yes" accepts the chosen solution. Pushback on the shape is new grounding: take it back to step 1. Pushback on the need or the boundary reopens that level of Phase 1: settle it there, post the changed scope statement, then return to step 1. **Done when:** the user accepts a solution.
+5. **Choose.** Dispatch the `advisor` agent with the scope statement, the grounding, the surviving solutions, the critics' findings and the constraints. It compares them on how well each meets the need, what each costs, and their depth, locality and seam placement. It picks a base, names what to graft from the others, and names the risk that decides the choice. It also states the strongest argument against the chosen solution, and why the solution still wins. **Done when:** one solution is chosen, with its reason and its strongest counter-argument.
 
-7. **Plan.** Write the design plan per [DESIGN-PLAN.md](DESIGN-PLAN.md) and publish it to the issue tracker with the `planned` stage label (see the tracker doc's **Stage labels**). `to-spec` and `to-tickets` take the shape and seams from it. A decision that should outlive the spec also becomes an ADR (call the Skill tool with "domain-modeling"). **Done when:** the plan is on the issue tracker, and you give the user its link and point to `to-spec` as the next step.
+6. **Agree.** Show the user the chosen solution, the advisor's verdict, the strongest argument against the chosen solution, and each rejected solution with the reason it lost. Lead with what is wrong or risky in the chosen solution, then its merits. Word the question so "yes" accepts the chosen solution. Pushback on the shape is new grounding: take it back to step 1. Pushback on the need or the boundary reopens that level of Phase 1: settle it there, post the changed scope statement, then return to step 1. **Done when:** the user accepts a solution.
+
+7. **Cold read.** Write the design plan per [DESIGN-PLAN.md](DESIGN-PLAN.md). Before you publish it, dispatch one `explorer` (role `cold reader`) with the plan's text and nothing from the conversation. It may read the repo and its docs, as `to-spec` would. It returns:
+   - the need and the success test, in its own words;
+   - the chosen shape, in its own words: the interface, the seams and what each hides;
+   - every term, reference or decision it had to guess, and the questions it would have to ask before writing a spec.
+
+   Compare its restatement with the scope statement and the solution the user accepted. Each mismatch and each guess is a gap in the plan, not in the reader: fix it in the plan. Dispatch a fresh cold reader once more only when its restatement of the need or the shape was wrong. **Done when:** a cold reader restates the need and the shape correctly, and every guess it named is answered in the plan.
+
+8. **Plan.** Publish the design plan to the issue tracker with the `planned` stage label (see the tracker doc's **Stage labels**). `to-spec` and `to-tickets` take the shape and seams from it. A decision that should outlive the spec also becomes an ADR (call the Skill tool with "domain-modeling"). **Done when:** the plan is on the issue tracker, and you give the user its link and point to `to-spec` as the next step.
 
 ## When constraints force the solution
 
