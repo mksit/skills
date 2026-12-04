@@ -30,7 +30,7 @@ SOFTWARE.
 
 ## Elephant-Goldfish Model
 
-The lens critique and the cold reader in `skills/engineering/brainstorm/` (`SKILL.md` and `LENSES.md`) follow the Goldfish reviews of the Elephant-Goldfish Model, https://github.com/google/elephant-goldfish-model, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). The idea is taken from its `egm-brainstorm` skill, its brainstorm design (`docs/designs/brainstorm.md`) and its `zoom_out` and `inventive_catalyst` personas. No text is copied: the lenses, briefs and output format are written for this repo, and the lens set is cut to fit it.
+The lens critique and the cold reader in `skills/engineering/brainstorm/` (`SKILL.md` and `LENSES.md`) follow the Goldfish reviews of the Elephant-Goldfish Model, https://github.com/google/elephant-goldfish-model, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). The idea is taken from its `egm-brainstorm` skill, its brainstorm design (`docs/designs/brainstorm.md`) and its `zoom_out` and `inventive_catalyst` personas. The readiness read in `skills/engineering/to-tickets/SKILL.md` follows its `implementation_readiness` persona. No text is copied: the lenses, briefs and output format are written for this repo, and the lens set is cut to fit it.
 
 ## pstack
 

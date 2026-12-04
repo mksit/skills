@@ -63,7 +63,17 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the configured tracker
+### 5. Readiness read
+
+Write each approved ticket in full, by the template below. Then dispatch one `explorer` (role `cold reader` in the model routing) with a fresh context window. Its brief holds the ticket texts, a pointer to the spec or plan, and nothing from the conversation: it reads them as the implementer will. For each ticket it reports, with the ticket's line:
+
+- every design choice the ticket leaves to the implementer (an interface, a data shape, an error strategy, which of two approaches);
+- every step too vague to act on: the implementer cannot tell what to change, where, or how it shows the change is right;
+- every term or reference it cannot resolve from the ticket, the spec and the repo.
+
+Fix each finding in the ticket. A choice the spec or plan settles goes into the ticket as that decision. A choice neither settles goes to the `advisor`, and its answer goes into the ticket. Show the user the changes only when one changes the approved breakdown (a ticket split, merged, or a new blocking edge). **Done when:** every finding is fixed in its ticket.
+
+### 6. Publish the tickets to the configured tracker
 
 Publish the approved tickets. **How** depends on the tracker `/setup-mksit-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
