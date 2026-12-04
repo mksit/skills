@@ -67,7 +67,7 @@ This is the only arena in the session. The scope phase sketches no alternatives;
 | A decision that is hard to reverse, surprising without context, and a real trade-off | An ADR under `.agents/docs/adr/` |
 | An agent default | The defaults list in the scope statement, and the design plan |
 
-`GLOSSARY.md` is only a glossary: no implementation details, no [spec](https://www.aihero.dev/ai-coding-dictionary/spec), no scratch notes. An ADR needs all three conditions at once, so most sessions produce none. The design plan is the hand-off: [to-spec](https://aihero.dev/skills-to-spec) and [to-tickets](https://aihero.dev/skills-to-tickets) take the shape and seams from it, so they do not ask you again.
+`GLOSSARY.md` is only a glossary: no implementation details, no [spec](https://www.aihero.dev/ai-coding-dictionary/spec), no scratch notes. An ADR needs all three conditions at once, so most sessions produce none. The design plan is the hand-off: [to-spec](https://aihero.dev/skills-to-spec) takes the shape and seams from it, so they do not ask you again.
 
 ## Common questions
 
@@ -123,7 +123,7 @@ Follow the link to the design plan. When the build spans several sessions, run [
 `brainstorm` is the head of the main build chain:
 
 ```txt
-brainstorm → to-spec → to-tickets → implement → code-review → retro
+brainstorm → to-spec → implement → code-review → retro
 ```
 
-Its design plan is the input that [to-spec](https://aihero.dev/skills-to-spec) and [to-tickets](https://aihero.dev/skills-to-tickets) build on, because they take the shape and seams from it without asking you again. Its close neighbours are [interviewing](https://aihero.dev/skills-interviewing), the interview primitive it runs in the scope phase, and [codebase-design](https://aihero.dev/skills-codebase-design), the vocabulary its designers speak. Upstream, [wayfinder](https://aihero.dev/skills-wayfinder) charts efforts too large for one session. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+Its design plan is the input that [to-spec](https://aihero.dev/skills-to-spec) builds on, because it takes the shape and seams from it without asking you again. Its close neighbours are [interviewing](https://aihero.dev/skills-interviewing), the interview primitive it runs in the scope phase, and [codebase-design](https://aihero.dev/skills-codebase-design), the vocabulary its designers speak. Upstream, [wayfinder](https://aihero.dev/skills-wayfinder) charts efforts too large for one session. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.

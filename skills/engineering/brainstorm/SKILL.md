@@ -92,7 +92,7 @@ Phase 2 settles every solution question and shape question in the scope statemen
 
    Compare its restatement with the scope statement and the solution the user accepted. Each mismatch and each guess is a gap in the plan, not in the reader: fix it in the plan. Dispatch a fresh cold reader once more only when its restatement of the need or the shape was wrong. **Done when:** a cold reader restates the need and the shape correctly, and every guess it named is answered in the plan.
 
-8. **Plan.** Publish the design plan to the issue tracker with the `planned` stage label (see the tracker doc's **Stage labels**). `to-spec` and `to-tickets` take the shape and seams from it. A decision that should outlive the spec also becomes an ADR (call the Skill tool with "domain-modeling"). **Done when:** the plan is on the issue tracker, and you give the user its link and point to `to-spec` as the next step.
+8. **Plan.** Publish the design plan to the issue tracker with the `planned` stage label (see the tracker doc's **Stage labels**). `to-spec` takes the shape and seams from it. A decision that should outlive the spec also becomes an ADR (call the Skill tool with "domain-modeling"). **Done when:** the plan is on the issue tracker, and you give the user its link and point to `to-spec` as the next step.
 
 ## When constraints force the solution
 

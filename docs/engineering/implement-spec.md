@@ -12,14 +12,14 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 | --- | --- |
 | A spec, split into tickets with blocking edges, that you want landed in one run | `/implement-spec` |
 | One ticket at a time, in your own [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) between tickets | [implement](https://aihero.dev/skills-implement) |
-| A spec that isn't split into tickets yet | [to-tickets](https://aihero.dev/skills-to-tickets) first |
+| A spec that isn't split into tickets yet | [to-spec](https://aihero.dev/skills-to-spec) first |
 | A small piece of work with no real graph to it | [implement](https://aihero.dev/skills-implement) directly |
 
 ## Prerequisites
 
 - **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
 - **Model routing, if you want it.** Once [setup-mksit-skills](https://aihero.dev/skills-setup-matt-pocock-skills) has written `.agents/docs/models.md`, each role goes to a named subagent on a set model, and each ticket goes to the subagent of a tier picked by what it touches. A docs ticket goes to `fast-worker`, a concurrency bug to `implementer` on `opus` at high effort, and an open design choice to `advisor`, which settles it and never implements. Without it, each agent runs on the default model its definition sets: `sonnet` for `explorer` and `fast-worker`, `opus` for `implementer`, and `fable` for `advisor`.
-- **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. Without edges the graph is flat and every ticket starts at once.
+- **Tickets with blocking edges**, as [to-spec](https://aihero.dev/skills-to-spec) writes them. Without edges the graph is flat and every ticket starts at once.
 - **A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that runs subagents in the background and gives each one a git worktree.** The skill exists to run tickets at the same time, so on a harness that runs subagents one at a time, it is only a slower `implement`.
 - **The plugin's role agents, if your harness supports plugin agents.** `explorer` only reads, and `implementer` builds and merges. They carry the standing rules (worktree, `tdd`, no push, the report format), so each brief only needs pointers. On a harness without plugin agents, the skill stops and asks you to install the plugin. It never falls back to a general-purpose subagent.
 
@@ -86,7 +86,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 `implement-spec` is the build step of the main chain, as the parallel alternative to running [implement](https://aihero.dev/skills-implement) once per ticket:
 
 ```txt
-brainstorm → to-spec → to-tickets → implement-spec → retro
+brainstorm → to-spec → implement-spec → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-spec](https://aihero.dev/skills-to-spec), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.

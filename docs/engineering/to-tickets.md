@@ -1,3 +1,5 @@
+> **Archived.** This skill was merged into [to-spec](https://aihero.dev/skills-to-spec) in mksit-skills 2.1.0: `/to-spec` now writes the spec, breaks it into tickets, reads each ticket cold and publishes both. The page stays up for reference.
+
 ## What it does
 
 `to-tickets` takes a plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
