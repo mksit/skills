@@ -26,7 +26,8 @@ Work **autonomously** until the spec is complete: take the whole graph through t
 
 - Found work joins the graph only if one of the spec's acceptance criteria can't pass without it. Any other found work goes in the closing report for the user, unless they have allowed work outside the spec. The graph never grows past the spec.
 - For `tdd`, treat the spec's seams as pre-agreed. When the spec is missing a seam, have the advisor agree it.
-- In the closing report, list every design decision (yours and the advisor's), every ticket you opened, and the found work you left, so the user can review them in one pass.
+- Every decision you take, and every unexplained result, gets the advisor's second opinion before you act on it, as "principle-work-autonomously" says. That includes a subagent's decisions for the dispatcher, a scope change, and a number that disagrees with an earlier one.
+- In the closing report, list every design decision with the advisor's verdict on it, every ticket you opened, and the found work you left, so the user can review them in one pass.
 
 ## Steps
 
@@ -41,7 +42,7 @@ Work **autonomously** until the spec is complete: take the whole graph through t
    - builds the ticket (an `implementer` calls the Skill tool with `tdd`; a `fast-worker` makes the stated change and runs the ticket's check);
    - merges the integration branch tip into its own branch before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent** (the `implementer` agent with a merge brief, in the `merger` role). If it can't finish the merge cleanly, re-dispatch it in the `merger with conflicts` role, with a brief that lets it resolve conflicts. Call the Skill tool with "principle-prove-it-works" before you update the frontier.
+5. Once an **implementer subagent** completes, send the decisions and open items in its report to the `advisor` for a second opinion, in one dispatch, before you act on them. Then merge its work to the integration branch with a **merger subagent** (the `implementer` agent with a merge brief, in the `merger` role). If it can't finish the merge cleanly, re-dispatch it in the `merger with conflicts` role, with a brief that lets it resolve conflicts. Call the Skill tool with "principle-prove-it-works" before you update the frontier.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 

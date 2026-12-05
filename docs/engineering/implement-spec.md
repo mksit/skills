@@ -79,6 +79,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - With model routing set up, each dispatch names the subagent and model for its role or tier, and an implementer that failed twice comes back one tier higher. A `hard` one only comes back after `advisor` has named the cause.
 - A ticket with an open design choice has `advisor`'s verdict on it before any implementer touches it. No implementer ever runs on Fable.
 - After `/code-review` and its fixes, the run ends with `advisor`'s final gate saying **Ship**.
+- Every decision it took, and every result it could not explain, carries an `advisor` verdict before it acted on it.
 - It doesn't ask you anything between the start and the final gate, unless your repo reserves an action to you. The closing report lists every `advisor` verdict and every ticket it opened.
 
 ## Where it fits
