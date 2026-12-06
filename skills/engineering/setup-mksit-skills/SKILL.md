@@ -125,7 +125,7 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [domain.md](./domain.md): domain doc consumer rules + layout
 - [models.md](./models.md): subagent model routing (skip this if `.agents/docs/models.md` already exists)
 
-For "other" issue trackers, write `.agents/docs/issue-tracker.md` from scratch using the user's description.
+For "other" issue trackers, write `.agents/docs/issue-tracker.md` from scratch using the user's description, and copy the **What an issue holds** section from the GitHub template into it.
 
 ### 5. Done
 

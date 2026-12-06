@@ -15,6 +15,10 @@ Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://g
 
 Infer the repo from `git remote -v`; `glab` does this automatically when run inside a clone.
 
+## What an issue holds
+
+An issue body or comment records the spec, the results and the decisions, each in its current form. The process stays out of it: who proposed what, review back-and-forth, corrections and history. When a decision changes, edit the body or comment that holds it.
+
 ## Merge requests as a triage surface
 
 **MRs as a request surface: no.** _(Set to `yes` if this repo treats external merge requests as feature requests; `/triage` reads this flag.)_
